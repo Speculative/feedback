@@ -2,7 +2,7 @@
   "name": "site-feedback",
   "version": "0.1.0",
   "description": "A React pane for page, element, and selected-text comments",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": {

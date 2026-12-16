@@ -3,6 +3,8 @@ name = "site-feedback"
 version = "0.1.0"
 description = "A FastAPI router and SQLite store for page feedback"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = ["fastapi>=0.115,<1", "pydantic>=2.12,<3"]
 
@@ -17,7 +19,7 @@ build-backend = "hatchling.build"
 packages = ["src/site_feedback"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src/site_feedback", "/tests", "/README.md", "/pyproject.toml"]
+include = ["/src/site_feedback", "/tests", "/LICENSE", "/README.md", "/pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
