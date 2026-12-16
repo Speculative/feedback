@@ -99,7 +99,7 @@ the app is at the repository root.
 uv add --no-workspace ./vendor/site-feedback
 ```
 
-Mount the router in your FastAPI app.
+Mount the router in your FastAPI app. The example below goes in `main.py`.
 
 ```python
 from pathlib import Path
@@ -113,13 +113,14 @@ store = FeedbackStore(lambda: sqlite_connection(database_path))
 app.include_router(create_router(store))
 ```
 
-Serve or proxy `/api/site-feedback` on the web app's origin and point the
-database path at writable, persistent storage. The app controls access to the
-router and to any separate way of adding agent replies. From trusted server
-code, use `store.add_reply(thread_id, Reply(text="..."), "agent")` with a UUID
-and import `Reply` from `site_feedback`. The supplied store uses one shared
-inbox with shared read and close state. Require authentication and restrict
-access to the intended group before mounting the router in a deployed app.
+The app chooses the SQLite path. In this example, the file is
+`data/feedback.sqlite3` relative to the directory where the server starts.
+For a deployment, set the path to a file on writable, persistent storage.
+
+Serve or proxy `/api/site-feedback` on the web app's origin. The supplied
+store uses one shared inbox with shared read and close state. Require
+authentication and restrict access to the intended group before mounting the
+router in a deployed app.
 The router returns recently closed threads for two days after their last
 activity. Older records remain in SQLite. Implement the client contract with your
 own backend if you need private inboxes or per-user state.
@@ -200,6 +201,31 @@ The pane handles browsing and replying once the app exposes the threads.
 - Add an agent reply to an open thread. Check that the launcher shows it as
   unread and clears the indicator when you read it. If the app uses client-side
   routing, navigate with the composer open and check the whole-page target.
+
+## Give an agent access to the feedback queue
+
+The optional [Site Feedback queue skill](skills/site-feedback-queue/SKILL.md)
+helps an agent check open threads, investigate reports, and reply in the app.
+To add it to a Codex project, run these commands from the app's repository
+root after initializing the submodule.
+
+```sh
+mkdir -p .agents/skills
+cp -R vendor/site-feedback/skills/site-feedback-queue .agents/skills/
+```
+
+In your app's `AGENTS.md`, name the feedback environment and the commands to
+list threads, post agent replies, and close threads. With the Python backend,
+include the module that exports the configured `FeedbackStore`, the server's
+working directory, and the SQLite file path or the setting that supplies it.
+Use the [Python store examples](skills/site-feedback-queue/references/python-store.md)
+to run those operations from the app's server environment. If the app combines
+threads from multiple stores, list them together and route replies and status
+updates to the store that owns each thread ID.
+
+For example, ask `$site-feedback-queue What feedback needs attention?` for a
+review, or ask it to fix a specific thread, verify the change, and reply in
+the app.
 
 ## Develop and build
 
