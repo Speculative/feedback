@@ -10,22 +10,35 @@ The React package provides the feedback pane. You can connect it to your own
 backend or use the companion Python package, which provides a FastAPI router
 and stores feedback in SQLite.
 
+## Add the source to your app
+
+From your app's repository root, add Site Feedback as a Git submodule. Set
+`SITE_FEEDBACK_REPO_URL` to the URL of your hosted copy of this repository.
+
+```sh
+git submodule add "$SITE_FEEDBACK_REPO_URL" vendor/site-feedback
+```
+
+Commit `.gitmodules` and `vendor/site-feedback` in your app to pin the
+revision. After cloning the app, run `git submodule update --init` to check
+out that revision. If an app needs to edit the pane or backend directly, you
+can copy the relevant source into the app and maintain it there.
+
 ## Add the pane
 
-1. Build a local npm tarball in this repository, then install it in your app.
-   Use React 19 and a bundler that handles CSS imports. The pane needs browser
-   APIs, so mount it on the client.
+1. Build an npm tarball from the submodule, then install it from your React
+   app's directory. The commands below assume that directory is the repository
+   root. Use React 19 and a bundler that handles CSS imports. The pane needs
+   browser APIs, so mount it on the client.
 
    ```sh
-   npm --prefix web ci
-   npm pack ./web --pack-destination .
+   npm --prefix vendor/site-feedback/web ci
+   npm pack ./vendor/site-feedback/web --pack-destination .
+   npm install ./site-feedback-0.1.0.tgz
    ```
 
-   Run the install command from your app.
-
-   ```sh
-   npm install /path/to/feedback/site-feedback-0.1.0.tgz
-   ```
+   Commit your app's `package.json` and lockfile. On a fresh checkout, rebuild
+   the tarball at the same path before running `npm ci` in your app.
 
 2. Mount it once in the shared app shell, outside the part that is replaced on
    navigation. The pane imports its stylesheet automatically.
@@ -78,9 +91,15 @@ The request and thread types are defined in [client.ts](web/src/client.ts).
 
 ### Use the optional Python backend
 
-Build a wheel with `uv build` in this repository, then install
-`dist/site_feedback-0.1.0-py3-none-any.whl` in your Python app. The package
-requires Python 3.12 or later. Mount its router in your FastAPI app.
+The Python package requires Python 3.12 or later. From your Python app's
+directory, add the submodule as a local dependency. The command below assumes
+the app is at the repository root.
+
+```sh
+uv add --no-workspace ./vendor/site-feedback
+```
+
+Mount the router in your FastAPI app.
 
 ```python
 from pathlib import Path
@@ -196,4 +215,5 @@ uv run pytest
 uv build
 ```
 
-See [RELEASING.md](RELEASING.md) for publication steps.
+See [RELEASING.md](RELEASING.md) for checks to run before updating an app's
+submodule pin.

@@ -4,8 +4,10 @@ Site Feedback lets people comment on a whole page, a specific element, or
 selected text directly in a React app. They can return to the feedback pane to
 read replies, respond, or close a thread.
 
-Mount `<SiteFeedback />` once in the app shell. Use React 19 and a browser
-bundler that handles CSS imports.
+Follow the repository README to add Site Feedback as a Git submodule and
+install the React package from a locally built tarball. Use React 19 and a
+browser bundler that handles CSS imports. Mount `<SiteFeedback />` once in the
+app shell.
 
 ```tsx
 import { SiteFeedback } from 'site-feedback'

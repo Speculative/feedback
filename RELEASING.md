@@ -1,15 +1,16 @@
-# Prepare a release
+# Check a revision before updating an app
 
-The first candidate is version `0.1.0`. Use the same version in
-`web/package.json` and `pyproject.toml`, and refresh both dependency locks
-when changing the version. Use Node.js 24 and Python 3.12 to match CI.
+Use Node.js 24 and Python 3.12 to match CI. When you change the package
+version, update `web/package.json`, `pyproject.toml`, and both dependency locks.
 
 Run the build and test commands in the README from a clean checkout. Check
 that the npm tarball includes the compiled pane, type declarations, and CSS.
-Check that the Python wheel includes `site_feedback`. Install both artifacts
-in a separate app and follow the desktop integration checks in the README.
+Check that the Python wheel includes `site_feedback`. Follow the README to
+install the pane and backend in a separate app and run the desktop integration
+checks.
 
-Before publishing, confirm the distribution license and the package names
-or scopes on the chosen npm and Python registries. Add the approved license
-and update package metadata accordingly. Once the checks pass, tag the
-release commit and publish the artifacts built from the tag.
+Once the checks pass, update the submodule to the tested commit in your app.
+Rebuild the npm tarball and run `npm install` with the tarball path again. If
+you use the Python backend, run `uv sync --reinstall-package site-feedback`
+to rebuild the local dependency. Commit the updated pin and dependency files
+together.
