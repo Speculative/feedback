@@ -1,0 +1,38 @@
+{
+  "name": "site-feedback",
+  "version": "0.1.0",
+  "description": "A React pane for page, element, and selected-text comments",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/entry.js"
+    }
+  },
+  "sideEffects": [
+    "./dist/entry.js",
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && node scripts/finish-build.mjs",
+    "prepack": "npm run build",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "jsdom": "29.1.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "6.0.2",
+    "vitest": "4.1.11"
+  }
+}
