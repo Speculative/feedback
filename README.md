@@ -1,13 +1,14 @@
-# Add the site feedback pane to a React app
+# Site Feedback
 
-The pane adds a bottom-right launcher for commenting on whole pages, page
-elements, and selected text. It also shows replies and open or closed threads.
-Apps can add comments about their own objects, such as a chart series, to the
-same inbox.
+Site Feedback lets people leave comments directly in a React app. They can
+comment on a whole page, a specific element, or a passage of text, then return
+to the feedback pane to read replies, respond, or close a thread. Apps can also
+show comments about their own objects, such as a chart series, in the same
+inbox.
 
-The React pane and the optional FastAPI backend have separate packages. The
-backend stores comments in SQLite. Both packages can be built from this
-repository.
+The React package provides the feedback pane. You can connect it to your own
+backend or use the companion Python package, which provides a FastAPI router
+and stores feedback in SQLite.
 
 ## Add the pane
 

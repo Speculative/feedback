@@ -13,7 +13,3 @@ Before publishing, confirm the distribution license and the package names
 or scopes on the chosen npm and Python registries. Add the approved license
 and update package metadata accordingly. Once the checks pass, tag the
 release commit and publish the artifacts built from the tag.
-
-The source was extracted from Armillary at commit
-`9da6cd9d3219138e391f16c13c91b3b86a9051b3`. The original extraction was
-`5677fd7bd94c525a8048bb64b58389b4cb7fca31`.
